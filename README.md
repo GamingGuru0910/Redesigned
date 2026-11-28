@@ -1,11 +1,13 @@
-<div align="center">
+# Shororitu Resort — Full-Stack Installable App (PWA + SQLite SQL Server)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A complete working mobile/desktop Progressive Web App (PWA) with a Node.js + Express + SQLite (`shororitu.db`) SQL backend and automatic daily midnight sync (`Asia/Dhaka`).
 
-  <h1>Built with AI Studio</h2>
+## Run Locally or Deploy (3 Steps)
+1. `npm install`
+2. `npm start`
+3. Open `http://localhost:3000` (or your HTTPS domain) and click **Install App** to add **Shororitu Resort** to Android, iOS, Windows, or macOS home screens!
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Included Files
+- `public/index.html` — Complete Liquid Glass PWA frontend (Dark/Light mode, Six Seasons, Rooms & Official Rates, Digital Guest Pass, Owner SQL Portal).
+- `public/manifest.json`, `public/sw.js`, `public/icon-192.png`, `public/icon-512.png` — Installable PWA manifest, offline service worker, and Shororitu Resort app icons.
+- `server.js` & `schema.sql` — Express + SQLite SQL database server with automated daily midnight booking status rollover & revenue snapshots.

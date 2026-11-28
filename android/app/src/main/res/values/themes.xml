@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ShororituResort" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/shororitu_forest</item>
+        <item name="colorSecondary">@color/shororitu_teal</item>
+        <item name="android:windowBackground">@color/shororitu_bg</item>
+        <item name="android:statusBarColor">@color/shororitu_forest</item>
+    </style>
+</resources>

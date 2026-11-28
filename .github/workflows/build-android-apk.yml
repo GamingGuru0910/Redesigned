@@ -1,0 +1,61 @@
+name: Build Shororitu Resort Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      live_app_url:
+        description: 'Optional HTTPS server URL for live API sync (leave empty for offline bundled APK)'
+        required: false
+        default: ''
+  push:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'android/**'
+      - 'scripts/sync-android-assets.mjs'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Build 3D Web Bundle & Sync Android Assets
+        run: |
+          npm ci
+          npm run android:sync
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compile Debug APK
+        working-directory: android
+        env:
+          SHORORITU_APP_URL: ${{ github.event.inputs.live_app_url }}
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload Shororitu Resort APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shororitu-resort-android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

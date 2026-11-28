@@ -3,8 +3,13 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val liveAppUrl = (project.findProperty("SHORORITU_APP_URL") as String?)
+val rawLiveAppUrl = (project.findProperty("SHORORITU_APP_URL") as String?)
     ?: System.getenv("SHORORITU_APP_URL")
+    ?: ""
+val liveAppUrl = rawLiveAppUrl.trim()
+    .takeIf { it.startsWith("https://") }
+    ?.replace("\\", "\\\\")
+    ?.replace("\"", "\\\"")
     ?: ""
 
 android {
